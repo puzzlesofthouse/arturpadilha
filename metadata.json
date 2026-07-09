@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Artur Padilha — Landing Page \u0026 Business Card",
+  "description": "Ultra-premium personal landing page and digital business card for Artur Padilha, Founder of Puzzle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

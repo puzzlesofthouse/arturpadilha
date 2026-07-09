@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artur Padilha — Premium Digital Link Hub</title>
+    <!-- Tailwind CSS Standalone CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP for Ultra-Premium Cinematic Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+      
+      html {
+        scroll-behavior: smooth;
+        background-color: #071018;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .font-display {
+        font-family: 'Outfit', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      /* Custom elegant scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #071018;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #101D2F;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4E8CFF;
+      }
+      
+      /* Rotating spinner keyframe */
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin-slow 20s linear infinite;
+      }
+
+      /* Premium initial entry animations and shutter classes */
+      .shutter-open {
+        transform: translateY(-100%);
+      }
+
+      /* High-End Geometric Puzzle Octagonal Unfolding Mask */
+      .mask-reveal {
+        clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+        transform: translateY(180px) scale(0.92) rotateX(8deg);
+        transform-origin: center bottom;
+        opacity: 0;
+        transition: clip-path 3.2s cubic-bezier(0.13, 1, 0.08, 1), 
+                    transform 3.2s cubic-bezier(0.13, 1, 0.08, 1),
+                    opacity 3.2s cubic-bezier(0.13, 1, 0.08, 1);
+        will-change: clip-path, transform, opacity;
+      }
+      .mask-reveal.active {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%, 0% 0%);
+        transform: translateY(0) scale(1) rotateX(0deg);
+        opacity: 1;
+      }
+      
+      .hero-fade-up {
+        opacity: 0;
+        transform: translateY(35px);
+        clip-path: inset(100% 0 0 0);
+        transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                    clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform, clip-path;
+      }
+      .hero-fade-up.active {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0% 0 0 0);
+      }
+      
+      .hero-scale-down {
+        opacity: 0;
+        transform: scale(1.05);
+        clip-path: inset(100% 0 0 0);
+        filter: grayscale(100%) brightness(0.6);
+        transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                    transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                    clip-path 1.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                    filter 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform, clip-path, filter;
+      }
+      .hero-scale-down.active {
+        opacity: 1;
+        transform: scale(1);
+        clip-path: inset(0% 0 0 0);
+        filter: grayscale(100%) brightness(0.85);
+      }
+      
+      .header-slide-down {
+        opacity: 0;
+        transform: translateY(-20px);
+        clip-path: inset(0 0 100% 0);
+        transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                    clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform, clip-path;
+      }
+      .header-slide-down.active {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
+      }
+
+      /* Subtle line grid pattern inspired by Linear/Stripe */
+      .grid-pattern {
+        background-size: 44px 44px;
+        background-image: linear-gradient(to right, rgba(255,255,255,0.012) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,255,255,0.012) 1px, transparent 1px);
+      }
+
+      /* Scroll progression bar styling */
+      #scroll-progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #4E8CFF 0%, #6CA5FF 50%, #90B7FF 100%);
+        z-index: 99;
+        width: 0%;
+        transition: width 0.1s ease-out;
+        box-shadow: 0 0 8px rgba(78, 140, 255, 0.6);
+      }
+
+      /* 3D Card tilt and glossy glare */
+      .tilt-card {
+        transform-style: preserve-3d;
+        perspective: 1000px;
+        will-change: transform;
+      }
+      .tilt-card-glare {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle 120px at var(--glare-x, 0) var(--glare-y, 0), rgba(255,255,255,0.06), transparent 80%);
+        pointer-events: none;
+        mix-blend-mode: overlay;
+        z-index: 5;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .tilt-card:hover .tilt-card-glare {
+        opacity: 1;
+      }
+
+      /* Ambient Mouse Glow container */
+      #ambient-mouse-glow {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(78, 140, 255, 0.035) 0%, rgba(78, 140, 255, 0.01) 40%, transparent 70%);
+        pointer-events: none;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: left, top, opacity;
+        opacity: 0;
+      }
+
+      /* Animated loader shockwave / ripple pulse rings */
+      @keyframes radial-pulse {
+        0% {
+          transform: scale(0.8);
+          opacity: 0.8;
+          filter: blur(1px);
+        }
+        100% {
+          transform: scale(2.8);
+          opacity: 0;
+          filter: blur(12px);
+        }
+      }
+      .loader-ripple {
+        position: absolute;
+        border: 2px solid rgba(78, 140, 255, 0.4);
+        border-radius: 50%;
+        animation: radial-pulse 1.2s cubic-bezier(0.1, 0.8, 0.1, 1) forwards;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Scroll Reveal Classes */
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+        transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+      .scroll-reveal.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                blue: '#4E8CFF',
+                blueHover: '#6CA5FF',
+                darkBg: '#071018',
+                lightDark: '#0B1624',
+                cardBg: '#101D2F',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#071018] text-gray-200 antialiased selection:bg-[#4E8CFF]/30 selection:text-white overflow-hidden relative">
+    
+    <!-- HIGH-END PROGRESSIVE SCROLL BAR -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- AMBIENT DYNAMIC MOUSE GLOW -->
+    <div id="ambient-mouse-glow"></div>
+
+    <!-- BACK TO TOP WITH SCROLL PROGRESS CIRCLE -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 bg-[#101D2F]/80 backdrop-blur-md border border-white/5 w-12 h-12 rounded-full flex items-center justify-center text-gray-400 hover:text-[#4E8CFF] hover:border-[#4E8CFF]/30 hover:scale-105 active:scale-95 transition-all opacity-0 translate-y-4 pointer-events-none cursor-pointer group shadow-2xl">
+      <svg class="w-12 h-12 absolute transform -rotate-90">
+        <circle cx="24" cy="24" r="21" stroke="rgba(255,255,255,0.02)" stroke-width="2" fill="transparent" />
+        <circle id="back-to-top-progress" cx="24" cy="24" r="21" stroke="#4E8CFF" stroke-width="2" fill="transparent" stroke-dasharray="131.95" stroke-dashoffset="131.95" style="transition: stroke-dashoffset 0.1s ease-out;" />
+      </svg>
+      <i data-lucide="arrow-up" class="w-4 h-4 relative group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
+    <!-- SUBTLE BACKGROUND GRID & GLOWS -->
+    <div class="absolute inset-0 grid-pattern pointer-events-none z-0"></div>
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <div class="absolute top-[10%] left-[10%] w-[500px] h-[500px] rounded-full bg-[#4E8CFF]/3 blur-[130px]"></div>
+      <div class="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full bg-[#101D2F]/30 blur-[150px]"></div>
+    </div>
+
+    <!-- DOUBLE-CURTAIN PARALLAX OVERLAY -->
+    <div id="loader-curtain" class="fixed inset-0 bg-[#101D2F] z-[45] transform translate-y-0 transition-transform duration-[1100ms] ease-[cubic-bezier(0.85,0,0.15,1)] pointer-events-none"></div>
+
+    <!-- ENTRANCE LOADER -->
+    <div id="loader" class="fixed inset-0 bg-[#071018] flex flex-col items-center justify-center overflow-hidden z-50 select-none transform translate-y-0 transition-transform duration-[1100ms] ease-[cubic-bezier(0.85,0,0.15,1)] will-change-transform">
+      <div class="relative flex flex-col items-center justify-center w-full max-w-lg px-6 text-center">
+        
+        <!-- Elegant Circular Concentric Progress Ring -->
+        <div class="relative flex items-center justify-center w-28 h-28 mb-8">
+          <div class="absolute inset-0 rounded-full border border-dashed border-[#4E8CFF]/15 animate-spin-slow"></div>
+          
+          <svg class="w-24 h-24 transform -rotate-90 absolute">
+            <circle cx="48" cy="48" r="42" stroke="rgba(78, 140, 255, 0.04)" stroke-width="1.5" fill="transparent" />
+            <circle id="loader-circle" cx="48" cy="48" r="42" stroke="#4E8CFF" stroke-width="1.5" fill="transparent" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.15s ease-out; stroke-linecap: round;" />
+          </svg>
+          
+          <span id="loader-percent" class="font-mono text-xs tracking-[0.15em] text-[#4E8CFF] font-medium transition-colors duration-300">00%</span>
+        </div>
+
+        <!-- Name Reveal Container -->
+        <div class="overflow-hidden h-10 flex items-end justify-center relative w-full mb-1">
+          <h1 id="loader-title" class="text-white text-2xl md:text-3xl font-sans font-bold tracking-[0.3em] uppercase transform translate-y-16 opacity-0 transition-all duration-700 ease-out">
+            ARTUR PADILHA
+          </h1>
+        </div>
+        
+        <!-- Delicate Center Divider -->
+        <div id="loader-divider" class="h-[1px] bg-gradient-to-r from-transparent via-[#4E8CFF]/50 to-transparent w-0 transition-all duration-[1000ms] ease-out mb-2.5"></div>
+        
+        <!-- Subtitle Container -->
+        <div class="overflow-hidden h-6 flex items-start justify-center relative w-full">
+          <p id="loader-subtitle" class="text-[#B7C4D3] text-[10px] font-mono tracking-[0.35em] uppercase text-center transform -translate-y-6 opacity-0 transition-all duration-500 ease-out">
+            Founder • Puzzle
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div id="page-content" class="mask-reveal min-h-screen flex flex-col justify-between relative z-10 overflow-y-auto">
+      
+      <!-- HEADER NAVIGATION -->
+      <header id="site-header" class="w-full py-6 px-6 md:px-12 header-slide-down shrink-0">
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between">
+          <!-- Logo -->
+          <a href="https://puzzlems.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 cursor-pointer group">
+            <div class="w-7 h-7 bg-white flex items-center justify-center rounded-lg rotate-45 group-hover:rotate-[135deg] transition-all duration-500">
+              <div class="w-3 h-3 bg-[#071018] rounded-sm rotate-45"></div>
+            </div>
+            <span class="font-bold text-sm tracking-[0.25em] text-white uppercase font-display group-hover:text-[#4E8CFF] transition-colors duration-300">PUZZLE</span>
+          </a>
+
+          <!-- Simple Live Indicator badge -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#101D2F]/60 border border-white/5">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-[9px] font-mono tracking-wider text-gray-400 uppercase">System Online</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SPLITSCREEN CONTAINER -->
+      <main class="w-full max-w-6xl mx-auto px-6 md:px-12 py-6 md:py-12 my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start shrink-0">
+        
+        <!-- LEFT COLUMN: PREMIUM PROFILE / STATEMENT (20% Weight equivalent) -->
+        <div class="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-10 magnetic-snap">
+          
+          <!-- Portrait Container -->
+          <div class="relative w-full max-w-[280px] aspect-[4/5] rounded-2xl p-1.5 bg-[#101D2F]/40 border border-white/5 shadow-2xl overflow-hidden hero-scale-down" style="transition-delay: 150ms;">
+            <div class="relative w-full h-full rounded-xl overflow-hidden bg-[#071018]">
+              <img src="src/assets/images/artur_portrait_1783609029426.jpg" alt="Artur Padilha" class="w-full h-full object-cover grayscale brightness-[0.85] contrast-[1.05] hover:grayscale-0 hover:brightness-100 transition-all duration-[1200ms] ease-out" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#071018] via-transparent to-transparent opacity-50"></div>
+            </div>
+          </div>
+
+          <!-- Hero Branding -->
+          <div class="flex flex-col gap-2.5 text-left">
+            <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#4E8CFF] font-semibold hero-fade-up" style="transition-delay: 250ms;">ARTUR PADILHA</span>
+            <h1 class="text-3xl md:text-4xl font-display font-medium tracking-[-0.01em] leading-tight text-[#F8FAFC] hero-fade-up" style="transition-delay: 350ms;">
+              Founder • Puzzle <br />
+              <span class="text-gray-400 font-light text-xl md:text-2xl mt-1 block">Technology • Business • AI</span>
+            </h1>
+          </div>
+
+          <!-- Short Professional Statement -->
+          <p class="text-[#B7C4D3] text-sm font-sans font-light leading-[1.7] text-left max-w-sm hero-fade-up" style="transition-delay: 450ms;">
+            I engineer high-performance digital assets and automation pipelines designed to optimize conversions and scale enterprise value.
+          </p>
+
+          <!-- Small Credibility Metrics -->
+          <div class="grid grid-cols-3 gap-4 py-4 border-y border-white/5 max-w-sm hero-fade-up" style="transition-delay: 550ms;">
+            <div>
+              <div class="text-lg font-display font-semibold text-white">06+</div>
+              <div class="text-[8px] font-mono text-gray-500 uppercase tracking-widest mt-0.5">Years Exp.</div>
+            </div>
+            <div>
+              <div class="text-lg font-display font-semibold text-white">40+</div>
+              <div class="text-[8px] font-mono text-gray-500 uppercase tracking-widest mt-0.5">Pipelines</div>
+            </div>
+            <div>
+              <div class="text-lg font-display font-semibold text-white">$10M+</div>
+              <div class="text-[8px] font-mono text-gray-500 uppercase tracking-widest mt-0.5">Monitored</div>
+            </div>
+          </div>
+
+          <!-- Quick Action CTAs -->
+          <div class="flex items-center gap-3 w-full max-w-sm hero-fade-up" style="transition-delay: 650ms;">
+            <a href="https://api.whatsapp.com/send/?phone=5515996135084&text&type=phone_number&app_absent=0" target="_blank" class="flex-1 py-3 px-5 rounded-xl bg-white text-[#071018] text-[10px] font-mono tracking-[0.15em] uppercase font-bold hover:bg-[#4E8CFF] hover:text-white transition-all duration-300 text-center">
+              Quick Talk
+            </a>
+            <button onclick="scrollToHub()" class="flex-1 py-3 px-5 rounded-xl bg-[#101D2F] text-gray-300 border border-white/5 text-[10px] font-mono tracking-[0.15em] uppercase font-bold hover:bg-[#101D2F]/80 hover:text-white transition-all duration-300 text-center">
+              Explore Links
+            </button>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: THE MAIN EXPERIENCING HUB (60% Weight equivalent) -->
+        <div id="navigation-hub" class="lg:col-span-7 flex flex-col gap-4 w-full">
+          
+          <div class="flex items-center justify-between mb-2 hero-fade-up" style="transition-delay: 300ms;">
+            <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-semibold">Select Destination</span>
+            <span class="text-[9px] font-mono text-[#4E8CFF] uppercase tracking-widest">5 Connected Experiences</span>
+          </div>
+
+          <!-- 1. WhatsApp Card -->
+          <a href="https://api.whatsapp.com/send/?phone=5515996135084&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" 
+             class="group tilt-card magnetic-snap relative p-5 rounded-2xl bg-[#101D2F]/45 border border-white/5 hover:border-[#25D366]/20 hover:bg-[#101D2F]/80 transition-all duration-300 flex items-center justify-between overflow-hidden hero-fade-up" style="transition-delay: 350ms;">
+            <div class="tilt-card-glare"></div>
+            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-[#25D366]/3 blur-2xl pointer-events-none group-hover:bg-[#25D366]/6 transition-colors"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="p-3 rounded-xl bg-[#071018] border border-white/5 text-gray-400 group-hover:text-[#25D366] group-hover:border-[#25D366]/20 transition-all duration-300 shadow-lg">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold text-white tracking-tight group-hover:text-[#25D366] transition-colors font-display">WhatsApp</span>
+                <span class="text-xs text-gray-400 mt-0.5">Let's talk. Start a conversation instantly.</span>
+              </div>
+            </div>
+            <div class="p-1.5 rounded-lg text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 relative z-10">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <!-- 2. Portfolio Card -->
+          <a href="https://puzzlems.com/portfolio.html" target="_blank" rel="noopener noreferrer" 
+             class="group tilt-card magnetic-snap w-full relative p-5 rounded-2xl bg-[#101D2F]/45 border border-white/5 hover:border-[#4E8CFF]/20 hover:bg-[#101D2F]/80 transition-all duration-300 flex items-center justify-between overflow-hidden text-left hero-fade-up" style="transition-delay: 400ms;">
+            <div class="tilt-card-glare"></div>
+            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-[#4E8CFF]/3 blur-2xl pointer-events-none group-hover:bg-[#4E8CFF]/6 transition-colors"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="p-3 rounded-xl bg-[#071018] border border-white/5 text-gray-400 group-hover:text-[#4E8CFF] group-hover:border-[#4E8CFF]/20 transition-all duration-300 shadow-lg">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold text-white tracking-tight group-hover:text-[#4E8CFF] transition-colors font-display">Portfolio</span>
+                <span class="text-xs text-gray-400 mt-0.5">Selected projects. Case studies of engineered systems.</span>
+              </div>
+            </div>
+            <div class="p-1.5 rounded-lg text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 relative z-10">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <!-- 3. LinkedIn Card -->
+          <a href="https://www.linkedin.com/in/arturpadilha14" target="_blank" rel="noopener noreferrer" 
+             class="group tilt-card magnetic-snap relative p-5 rounded-2xl bg-[#101D2F]/45 border border-white/5 hover:border-[#0A66C2]/20 hover:bg-[#101D2F]/80 transition-all duration-300 flex items-center justify-between overflow-hidden hero-fade-up" style="transition-delay: 450ms;">
+            <div class="tilt-card-glare"></div>
+            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-[#0A66C2]/3 blur-2xl pointer-events-none group-hover:bg-[#0A66C2]/6 transition-colors"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="p-3 rounded-xl bg-[#071018] border border-white/5 text-gray-400 group-hover:text-[#0A66C2] group-hover:border-[#0A66C2]/20 transition-all duration-300 shadow-lg">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold text-white tracking-tight group-hover:text-[#0A66C2] transition-colors font-display">LinkedIn</span>
+                <span class="text-xs text-gray-400 mt-0.5">Professional profile. Corporate records & insights.</span>
+              </div>
+            </div>
+            <div class="p-1.5 rounded-lg text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 relative z-10">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <!-- 4. Instagram Card -->
+          <a href="https://www.instagram.com/oarturpadilha/" target="_blank" rel="noopener noreferrer" 
+             class="group tilt-card magnetic-snap scroll-reveal relative p-5 rounded-2xl bg-[#101D2F]/45 border border-white/5 hover:border-[#E1306C]/20 hover:bg-[#101D2F]/80 transition-all duration-300 flex items-center justify-between overflow-hidden hero-fade-up" style="transition-delay: 500ms;">
+            <div class="tilt-card-glare"></div>
+            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-[#E1306C]/3 blur-2xl pointer-events-none group-hover:bg-[#E1306C]/6 transition-colors"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="p-3 rounded-xl bg-[#071018] border border-white/5 text-gray-400 group-hover:text-[#E1306C] group-hover:border-[#E1306C]/20 transition-all duration-300 shadow-lg">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold text-white tracking-tight group-hover:text-[#E1306C] transition-colors font-display">Instagram</span>
+                <span class="text-xs text-gray-400 mt-0.5">Content and updates. Life behind Puzzle Systems.</span>
+              </div>
+            </div>
+            <div class="p-1.5 rounded-lg text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 relative z-10">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <!-- 5. Email Card -->
+          <a href="mailto:Artur@puzzlems.com" target="_blank" rel="noopener noreferrer" 
+             class="group tilt-card magnetic-snap scroll-reveal relative p-5 rounded-2xl bg-[#101D2F]/45 border border-white/5 hover:border-[#4E8CFF]/20 hover:bg-[#101D2F]/80 transition-all duration-300 flex items-center justify-between overflow-hidden hero-fade-up" style="transition-delay: 550ms;">
+            <div class="tilt-card-glare"></div>
+            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-[#4E8CFF]/3 blur-2xl pointer-events-none group-hover:bg-[#4E8CFF]/6 transition-colors"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="p-3 rounded-xl bg-[#071018] border border-white/5 text-gray-400 group-hover:text-[#4E8CFF] group-hover:border-[#4E8CFF]/20 transition-all duration-300 shadow-lg">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-col text-left">
+                <span class="text-sm font-semibold text-white tracking-tight group-hover:text-[#4E8CFF] transition-colors font-display">Email</span>
+                <span class="text-xs text-gray-400 mt-0.5">Business contact. Send custom specifications & briefs.</span>
+              </div>
+            </div>
+            <div class="p-1.5 rounded-lg text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 relative z-10">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+        </div>
+
+      </main>
+
+      <!-- SIMPLE FOOTER (20% Weight equivalent) -->
+      <footer class="w-full py-8 px-6 md:px-12 border-t border-white/5 bg-[#071018] mt-12 shrink-0 scroll-reveal magnetic-snap">
+        <div class="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div class="flex flex-col gap-1">
+            <p class="text-[10px] text-gray-500 font-mono tracking-widest uppercase">© 2026 PUZZLE SYSTEMS • ARTUR PADILHA • ALL RIGHTS RESERVED</p>
+          </div>
+          <div class="text-gray-500 text-[10px] font-mono tracking-widest uppercase">
+            Designed by Apple • Engineered by Puzzle
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- PORTFOLIO LIGHTBOX MODAL -->
+    <div id="portfolio-modal" class="fixed inset-0 bg-[#071018]/95 backdrop-blur-md hidden items-center justify-center z-50 p-4 md:p-6 transition-all duration-300">
+      <div class="bg-[#101D2F] border border-white/5 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] transform scale-95 transition-all duration-300" id="portfolio-content-card">
+        
+        <!-- Header -->
+        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+          <div>
+            <span class="text-[9px] font-mono text-[#4E8CFF] uppercase tracking-widest block mb-0.5">Interactive Showroom</span>
+            <h3 class="text-lg font-display font-semibold text-white">Selected Projects</h3>
+          </div>
+          <button onclick="closePortfolio()" class="p-2 rounded-full bg-[#071018]/80 border border-white/5 hover:bg-white hover:text-[#071018] text-gray-400 transition-all cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Case studies container -->
+        <div class="p-6 overflow-y-auto flex flex-col gap-8">
+          
+          <!-- Case 1 -->
+          <div class="flex flex-col md:flex-row gap-6 pb-6 border-b border-white/5">
+            <div class="w-full md:w-2/5 aspect-video md:aspect-[4/3] rounded-xl overflow-hidden bg-[#071018] border border-white/5 shrink-0">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Nexus CRM" class="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-500" />
+            </div>
+            <div class="flex flex-col justify-between">
+              <div>
+                <span class="text-[8px] font-mono text-[#4E8CFF] tracking-widest uppercase font-semibold">Nexus CRM</span>
+                <h4 class="text-base font-display font-medium text-white mt-1">Autonomous Leads Engine</h4>
+                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Integrated lead score pipeline with Gemini LLM backend APIs and direct n8n automated notifications. Resolves data entry overhead instantly.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">Gemini LLM</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">n8n</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="flex flex-col md:flex-row gap-6 pb-6 border-b border-white/5">
+            <div class="w-full md:w-2/5 aspect-video md:aspect-[4/3] rounded-xl overflow-hidden bg-[#071018] border border-white/5 shrink-0">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Aura metrics dashboard" class="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-500" />
+            </div>
+            <div class="flex flex-col justify-between">
+              <div>
+                <span class="text-[8px] font-mono text-[#4E8CFF] tracking-widest uppercase font-semibold">Aura Dashboard</span>
+                <h4 class="text-base font-display font-medium text-white mt-1">SaaS Unit Metrics</h4>
+                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Financial cockpit rendering transactional events. Uses highly optimized custom D3 charts to handle millions of records smoothly.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">D3.js</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">Vite</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">Node.js</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="w-full md:w-2/5 aspect-video md:aspect-[4/3] rounded-xl overflow-hidden bg-[#071018] border border-white/5 shrink-0">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Stellar VC" class="w-full h-full object-cover grayscale brightness-90 hover:grayscale-0 transition-all duration-500" />
+            </div>
+            <div class="flex flex-col justify-between">
+              <div>
+                <span class="text-[8px] font-mono text-[#4E8CFF] tracking-widest uppercase font-semibold">Stellar Launchpad</span>
+                <h4 class="text-base font-display font-medium text-white mt-1">Cinematic Product Portal</h4>
+                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Immersive, motion-driven platform designed to attract Series-A startup founders. Extreme focus on visual layouts and timing.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">HTML5</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">motion</span>
+                <span class="text-[9px] font-mono bg-[#071018] border border-white/5 px-2 py-0.5 rounded text-gray-400">Tailwind</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="p-4 border-t border-white/5 bg-[#071018]/80 flex items-center justify-between shrink-0">
+          <span class="text-xs text-gray-400 font-sans pl-2">Need an enterprise system?</span>
+          <a href="https://api.whatsapp.com/send/?phone=5515996135084&text&type=phone_number&app_absent=0" target="_blank" class="flex items-center gap-1 text-[10px] text-[#4E8CFF] font-mono tracking-wider uppercase font-semibold hover:text-[#6CA5FF] transition-colors">
+            DISCUSS REQUIREMENTS <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEETING SCHEDULER LIGHTBOX MODAL -->
+    <div id="scheduler-modal" class="fixed inset-0 bg-[#071018]/95 backdrop-blur-md hidden items-center justify-center z-50 p-4 md:p-6 transition-all duration-300">
+      <div class="bg-[#101D2F] border border-white/5 w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] transform scale-95 transition-all duration-300" id="scheduler-content-card">
+        
+        <!-- Header -->
+        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+          <div>
+            <span class="text-[9px] font-mono text-[#4E8CFF] uppercase tracking-widest block mb-0.5">Corporate Calendar Link</span>
+            <h3 class="text-lg font-display font-semibold text-white">Book a Conversation</h3>
+          </div>
+          <button onclick="closeScheduler()" class="p-2 rounded-full bg-[#071018]/80 border border-white/5 hover:bg-white hover:text-[#071018] text-gray-400 transition-all cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Scrollable scheduler interface -->
+        <div class="p-6 overflow-y-auto flex flex-col gap-6" id="scheduler-body">
+          
+          <!-- Booking Wizard Form -->
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="flex flex-col gap-5">
+            
+            <!-- Step 1: Date selection -->
+            <div>
+              <label class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block mb-2.5 font-bold">1. Select Date Slot</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="selectBookingDate(this, 'Jul 10, 2026')" class="date-btn p-3 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                  <span class="text-[9px] font-mono text-gray-500 uppercase">Fri</span>
+                  <span class="text-xs font-semibold text-white">10 Jul</span>
+                </button>
+                <button type="button" onclick="selectBookingDate(this, 'Jul 13, 2026')" class="date-btn p-3 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                  <span class="text-[9px] font-mono text-gray-500 uppercase">Mon</span>
+                  <span class="text-xs font-semibold text-white">13 Jul</span>
+                </button>
+                <button type="button" onclick="selectBookingDate(this, 'Jul 14, 2026')" class="date-btn p-3 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                  <span class="text-[9px] font-mono text-gray-500 uppercase">Tue</span>
+                  <span class="text-xs font-semibold text-white">14 Jul</span>
+                </button>
+                <button type="button" onclick="selectBookingDate(this, 'Jul 15, 2026')" class="date-btn p-3 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-center flex flex-col items-center gap-1 cursor-pointer">
+                  <span class="text-[9px] font-mono text-gray-500 uppercase">Wed</span>
+                  <span class="text-xs font-semibold text-white">15 Jul</span>
+                </button>
+              </div>
+              <input type="hidden" id="selected-date" required />
+            </div>
+
+            <!-- Step 2: Time selection -->
+            <div id="time-picker-block" class="hidden">
+              <label class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block mb-2.5 font-bold">2. Select Hour (UTC-3)</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="selectBookingTime(this, '09:00 AM')" class="time-btn py-2.5 px-2 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-xs font-mono text-gray-400 text-center cursor-pointer">09:00</button>
+                <button type="button" onclick="selectBookingTime(this, '11:00 AM')" class="time-btn py-2.5 px-2 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-xs font-mono text-gray-400 text-center cursor-pointer">11:00</button>
+                <button type="button" onclick="selectBookingTime(this, '02:00 PM')" class="time-btn py-2.5 px-2 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-xs font-mono text-gray-400 text-center cursor-pointer">14:00</button>
+                <button type="button" onclick="selectBookingTime(this, '04:30 PM')" class="time-btn py-2.5 px-2 rounded-xl border bg-[#071018] border-white/5 hover:border-[#4E8CFF]/50 transition-all text-xs font-mono text-gray-400 text-center cursor-pointer">16:30</button>
+              </div>
+              <input type="hidden" id="selected-time" required />
+            </div>
+
+            <!-- Step 3: Corporate Info -->
+            <div id="info-picker-block" class="hidden flex flex-col gap-3">
+              <label class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block font-bold">3. Contact Details</label>
+              <div class="flex flex-col gap-3">
+                <input type="text" id="booking-name" required placeholder="Your Name" class="w-full bg-[#071018] border border-white/5 focus:border-[#4E8CFF] focus:outline-none p-3.5 rounded-xl text-xs text-white transition-all placeholder:text-gray-600 font-sans" />
+                <input type="email" id="booking-email" required placeholder="Corporate Email" class="w-full bg-[#071018] border border-white/5 focus:border-[#4E8CFF] focus:outline-none p-3.5 rounded-xl text-xs text-white transition-all placeholder:text-gray-600 font-sans" />
+                <input type="text" id="booking-company" placeholder="Company Name" class="w-full bg-[#071018] border border-white/5 focus:border-[#4E8CFF] focus:outline-none p-3.5 rounded-xl text-xs text-white transition-all placeholder:text-gray-600 font-sans" />
+              </div>
+              <button type="submit" id="submit-btn" class="w-full mt-2 py-4 px-6 rounded-xl bg-[#4E8CFF] text-white hover:bg-[#6CA5FF] text-xs font-mono tracking-wider uppercase font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+                TRANSMIT MEETING REQUEST <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Micro specs footer inside card -->
+          <div class="mt-4 pt-6 border-t border-white/5 grid grid-cols-3 gap-2 text-center text-[8px] text-gray-500 font-mono uppercase">
+            <div class="flex flex-col items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-[#4E8CFF]"></i><span>Response: &lt; 4h</span></div>
+            <div class="flex flex-col items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-[#4E8CFF]"></i><span>Format: Zoom</span></div>
+            <div class="flex flex-col items-center gap-1.5"><i data-lucide="globe" class="w-4 h-4 text-[#4E8CFF]"></i><span>Zone: Global</span></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAIN CORE SCRIPT ENGINE -->
+    <script>
+      // INITIAL RENDERING TRIGGERS
+      window.addEventListener('DOMContentLoaded', () => {
+        
+        // Elegant percentage counting sequence
+        const loaderPercent = document.getElementById('loader-percent');
+        const loaderCircle = document.getElementById('loader-circle');
+        const circumference = 2 * Math.PI * 42; // r=42 circumference ~ 263.89
+        
+        let count = 0;
+        const duration = 1400; // 1.4 seconds loading
+        const interval = 15; // smooth updates
+        const steps = duration / interval;
+        const increment = 100 / steps;
+        
+        // Horizontal divider expansion trigger
+        setTimeout(() => {
+          const divider = document.getElementById('loader-divider');
+          if (divider) divider.style.width = '140px';
+        }, 150);
+
+        // Title and Subtitle early fade slide sequence
+        setTimeout(() => {
+          const lTitle = document.getElementById('loader-title');
+          if (lTitle) {
+            lTitle.classList.remove('translate-y-16', 'opacity-0');
+            lTitle.classList.add('translate-y-0', 'opacity-100');
+          }
+        }, 350);
+
+        setTimeout(() => {
+          const lSub = document.getElementById('loader-subtitle');
+          if (lSub) {
+            lSub.classList.remove('-translate-y-6', 'opacity-0');
+            lSub.classList.add('translate-y-0', 'opacity-90');
+          }
+        }, 750);
+
+        // Frame-rate precise interval counter
+        const counterTimer = setInterval(() => {
+          count += increment;
+          if (count >= 100) {
+            count = 100;
+            clearInterval(counterTimer);
+            
+            // Core Complete sequence
+            loaderPercent.textContent = "100%";
+            loaderPercent.classList.add('text-white', 'font-bold');
+            loaderCircle.style.strokeDashoffset = "0";
+            loaderCircle.classList.add('drop-shadow-[0_0_8px_rgba(78,140,255,0.8)]');
+
+            // Add premium shockwave ripple effect at completion
+            const loaderNode = document.getElementById('loader');
+            if (loaderNode) {
+              const ripple = document.createElement('div');
+              ripple.className = 'absolute inset-0 flex items-center justify-center pointer-events-none z-10';
+              ripple.innerHTML = '<div class="loader-ripple w-20 h-20 rounded-full"></div>';
+              loaderNode.appendChild(ripple);
+            }
+
+            // Shutter Wipe parallax sequence
+            setTimeout(() => {
+              const curtainNode = document.getElementById('loader-curtain');
+              const pageContent = document.getElementById('page-content');
+              
+              if (typeof gsap !== 'undefined') {
+                if (loaderNode) {
+                  gsap.to(loaderNode, {
+                    y: "-100%",
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "power4.inOut"
+                  });
+                }
+
+                if (curtainNode) {
+                  gsap.to(curtainNode, {
+                    y: "-100%",
+                    duration: 1.4,
+                    ease: "power4.inOut",
+                    delay: 0.1
+                  });
+                }
+
+                if (pageContent) {
+                  gsap.to(pageContent, {
+                    clipPath: "polygon(0% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%, 0% 0%)",
+                    y: 0,
+                    scale: 1,
+                    rotateX: 0,
+                    opacity: 1,
+                    duration: 3.2,
+                    ease: "power4.out",
+                    onStart: () => {
+                      pageContent.classList.add('active');
+                    }
+                  });
+                }
+
+                setTimeout(() => {
+                  const header = document.getElementById('site-header');
+                  const heroElements = document.querySelectorAll('.hero-fade-up, .hero-scale-down');
+                  
+                  if (header) {
+                    gsap.to(header, {
+                      y: 0,
+                      opacity: 1,
+                      clipPath: "inset(0 0 0 0)",
+                      duration: 1.4,
+                      ease: "power3.out"
+                    });
+                  }
+                  
+                  if (heroElements.length > 0) {
+                    gsap.to(heroElements, {
+                      y: 0,
+                      scale: 1,
+                      opacity: 1,
+                      clipPath: "inset(0% 0 0 0)",
+                      filter: "grayscale(100%) brightness(0.85)",
+                      duration: 1.6,
+                      stagger: 0.08,
+                      ease: "power4.out"
+                    });
+                  }
+                  
+                  lucide.createIcons();
+                }, 350);
+
+                setTimeout(() => {
+                  document.body.classList.remove('overflow-hidden');
+                  document.body.classList.add('overflow-x-hidden');
+                }, 200);
+
+              } else {
+                // Full CSS fallback path
+                if (loaderNode) loaderNode.classList.add('shutter-open');
+                if (pageContent) pageContent.classList.add('active');
+                
+                setTimeout(() => {
+                  if (curtainNode) curtainNode.classList.add('shutter-open');
+                  document.body.classList.remove('overflow-hidden');
+                  document.body.classList.add('overflow-x-hidden');
+                }, 100);
+
+                setTimeout(() => {
+                  const header = document.getElementById('site-header');
+                  if (header) header.classList.add('active');
+                  
+                  const heroElements = document.querySelectorAll('.hero-fade-up, .hero-scale-down');
+                  heroElements.forEach(el => {
+                    el.classList.add('active');
+                  });
+                  
+                  lucide.createIcons();
+                }, 250);
+              }
+
+              // Garbage collection of loader nodes to improve performance
+              setTimeout(() => {
+                if (loaderNode) loaderNode.remove();
+                if (curtainNode) curtainNode.remove();
+              }, 2200);
+
+            }, 350);
+          } else {
+            const currentInt = Math.floor(count);
+            loaderPercent.textContent = currentInt.toString().padStart(2, '0') + "%";
+            
+            // Synchronize SVG progress circle offset
+            const offset = circumference - (currentInt / 100) * circumference;
+            loaderCircle.style.strokeDashoffset = offset;
+          }
+        }, interval);
+
+      });
+
+      // SCROLL TO HUB TRIGGER
+      function scrollToHub() {
+        const hub = document.getElementById('navigation-hub');
+        if (hub) {
+          hub.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      // PORTFOLIO MODAL LOGIC
+      function openPortfolio() {
+        const modal = document.getElementById('portfolio-modal');
+        const card = document.getElementById('portfolio-content-card');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+          card.classList.remove('scale-95');
+          card.classList.add('scale-100');
+        }, 50);
+      }
+
+      function closePortfolio() {
+        const modal = document.getElementById('portfolio-modal');
+        const card = document.getElementById('portfolio-content-card');
+        card.classList.remove('scale-100');
+        card.classList.add('scale-95');
+        setTimeout(() => {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+        }, 200);
+      }
+
+      // SCHEDULER MODAL LOGIC
+      function openScheduler() {
+        const modal = document.getElementById('scheduler-modal');
+        const card = document.getElementById('scheduler-content-card');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+          card.classList.remove('scale-95');
+          card.classList.add('scale-100');
+        }, 50);
+      }
+
+      function closeScheduler() {
+        const modal = document.getElementById('scheduler-modal');
+        const card = document.getElementById('scheduler-content-card');
+        card.classList.remove('scale-100');
+        card.classList.add('scale-95');
+        setTimeout(() => {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+        }, 200);
+      }
+
+      // SCHEDULER WIZARD SELECTIONS
+      function selectBookingDate(button, dateValue) {
+        // Reset and highlight selected date button
+        document.querySelectorAll('.date-btn').forEach(btn => {
+          btn.classList.remove('border-[#4E8CFF]', 'bg-[#101D2F]/70');
+          btn.classList.add('border-white/5', 'bg-[#071018]');
+        });
+        button.classList.remove('border-white/5', 'bg-[#071018]');
+        button.classList.add('border-[#4E8CFF]', 'bg-[#101D2F]/70');
+        
+        document.getElementById('selected-date').value = dateValue;
+        
+        // Show next step (Time block)
+        const timeBlock = document.getElementById('time-picker-block');
+        timeBlock.classList.remove('hidden');
+        
+        // Auto scroll to time selection in modal
+        setTimeout(() => {
+          timeBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+
+      function selectBookingTime(button, timeValue) {
+        // Reset and highlight selected time button
+        document.querySelectorAll('.time-btn').forEach(btn => {
+          btn.classList.remove('border-[#4E8CFF]', 'bg-[#101D2F]/70', 'text-white');
+          btn.classList.add('border-white/5', 'bg-[#071018]', 'text-gray-400');
+        });
+        button.classList.remove('border-white/5', 'bg-[#071018]', 'text-gray-400');
+        button.classList.add('border-[#4E8CFF]', 'bg-[#101D2F]/70', 'text-white');
+        
+        document.getElementById('selected-time').value = timeValue;
+        
+        // Show next step (Info block)
+        const infoBlock = document.getElementById('info-picker-block');
+        infoBlock.classList.remove('hidden');
+        
+        // Auto scroll to contact details block in modal
+        setTimeout(() => {
+          infoBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+
+      function handleBookingSubmit(event) {
+        event.preventDefault();
+        const date = document.getElementById('selected-date').value;
+        const time = document.getElementById('selected-time').value;
+        const name = document.getElementById('booking-name').value;
+        const email = document.getElementById('booking-email').value;
+        const company = document.getElementById('booking-company').value || 'Not Specified';
+
+        const bodyContainer = document.getElementById('scheduler-body');
+        
+        // Display high-end Linear-style success state with countdown or beautiful confirmation check
+        bodyContainer.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-10 text-center gap-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 animate-pulse">
+              <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-display font-semibold text-white">Transmission Successful</h4>
+              <p class="text-xs text-gray-400 mt-2 max-w-sm leading-relaxed">
+                Your request has been routed to Artur's queue. A calendar confirmation has been issued to <strong class="text-[#4E8CFF] font-medium">${email}</strong>.
+              </p>
+            </div>
+            
+            <div class="p-4 rounded-xl bg-[#071018]/60 border border-white/5 text-left w-full mt-2">
+              <span class="text-[8px] font-mono text-gray-500 uppercase tracking-widest block mb-1">TRANSMITTED SLOT</span>
+              <div class="text-xs text-white font-medium flex items-center gap-1.5 font-sans">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#4E8CFF]"></i> ${date} @ ${time} (UTC-3)
+              </div>
+              <div class="text-[10px] text-gray-400 mt-1 font-sans">
+                Attendee: ${name} • ${company}
+              </div>
+            </div>
+            
+            <button onclick="closeScheduler()" class="mt-4 px-6 py-2.5 rounded-xl bg-[#101D2F] hover:bg-white hover:text-[#071018] text-[10px] font-mono tracking-wider uppercase font-semibold text-gray-400 transition-all">
+              Close Window
+            </button>
+          </div>
+        `;
+        
+        // Re-trigger icon parsing for new markup
+        lucide.createIcons();
+      }
+
+      // ==========================================
+      // PREMIUM DIGITAL LINK HUB VISUAL EFFECTS
+      // ==========================================
+
+      // 1. Ambient Dynamic Mouse Glow
+      const ambientGlow = document.getElementById('ambient-mouse-glow');
+      if (ambientGlow) {
+        document.addEventListener('mousemove', (e) => {
+          ambientGlow.style.opacity = '1';
+          ambientGlow.style.left = `${e.clientX}px`;
+          ambientGlow.style.top = `${e.clientY}px`;
+        });
+        
+        document.addEventListener('mouseleave', () => {
+          ambientGlow.style.opacity = '0';
+        });
+      }
+
+      // 2. 3D Card Tilt with Moving Glare Overlay
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          // Subtle, ultra-premium rotation angles (maximum of 6 degrees for elegant stability)
+          const rotateX = ((centerY - y) / centerY) * 5; 
+          const rotateY = ((x - centerX) / centerX) * 5;
+          
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.012)`;
+          
+          // Coordinate dynamic glare reflections inside the card
+          card.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          // Soft return transition
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+      });
+
+      // 3. Scroll Progression Line & Circular Back-To-Top Progress
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const backToTopBtn = document.getElementById('back-to-top');
+      const backToTopProgress = document.getElementById('back-to-top-progress');
+      const scrollCircumference = 2 * Math.PI * 21; // r=21 -> ~131.95
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        
+        if (scrollHeight > 0) {
+          const scrollPercent = (scrollTop / scrollHeight) * 100;
+          
+          // Update linear top progress bar
+          if (progressBar) {
+            progressBar.style.width = `${scrollPercent}%`;
+          }
+          
+          // Update circular radial gauge outline offset
+          if (backToTopProgress) {
+            const offset = scrollCircumference - (scrollPercent / 100) * scrollCircumference;
+            backToTopProgress.style.strokeDashoffset = offset;
+          }
+          
+          // Fade back-to-top button in/out cleanly based on scroll threshold
+          if (backToTopBtn) {
+            if (scrollTop > 220) {
+              backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+              backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+              backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+              backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }
+          }
+        }
+      });
+
+      // 4. Scroll Reveal Intersection Observer (Fades + Slides elements gracefully into view)
+      const scrollElements = document.querySelectorAll('.scroll-reveal');
+      const observerOptions = {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      };
+
+      const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Trigger reveal animation once
+          }
+        });
+      }, observerOptions);
+
+      scrollElements.forEach(el => {
+        scrollObserver.observe(el);
+      });
+
+      // ==========================================
+      // 5. MAGNETIC SCROLL-ON-PAUSE SNAP EFFECT
+      // ==========================================
+      let snapTimeout = null;
+      let checkStopInterval = null;
+      let isSnapping = false;
+      let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+      // Detects whether an interactive full-screen modal is open to bypass main page snapping
+      function isModalActive() {
+        const portfolioModal = document.getElementById('portfolio-modal');
+        const schedulerModal = document.getElementById('scheduler-modal');
+        const portfolioOpen = portfolioModal && !portfolioModal.classList.contains('hidden');
+        const schedulerOpen = schedulerModal && !schedulerModal.classList.contains('hidden');
+        return portfolioOpen || schedulerOpen;
+      }
+
+      function handleScrollSnapping() {
+        // Prevent snapping while in transition or inside popups
+        if (isSnapping || isModalActive()) return;
+
+        if (snapTimeout) {
+          clearTimeout(snapTimeout);
+        }
+
+        // Wait 220ms of inactivity before checking if kinetic inertial scroll has stabilized
+        snapTimeout = setTimeout(() => {
+          if (checkStopInterval) clearInterval(checkStopInterval);
+          
+          // Double-check deceleration: make sure the user is completely static
+          checkStopInterval = setInterval(() => {
+            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScrollY === lastScrollY) {
+              // Inertial velocity has hit exactly zero. Trigger snapping!
+              clearInterval(checkStopInterval);
+              performMagneticSnap();
+            } else {
+              lastScrollY = currentScrollY;
+            }
+          }, 50);
+        }, 220);
+      }
+
+      function performMagneticSnap() {
+        if (isSnapping || isModalActive()) return;
+
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+        // Elegant Guard: Skip snapping if user resides at the very top or absolute bottom of the page
+        if (scrollTop < 80 || scrollTop >= scrollHeight - 20) {
+          return;
+        }
+
+        const targets = document.querySelectorAll('.magnetic-snap');
+        if (targets.length === 0) return;
+
+        const isDesktop = window.innerWidth >= 1024;
+        let closestElement = null;
+        let minDistance = Infinity;
+        const viewportCenter = window.innerHeight / 2;
+
+        targets.forEach(el => {
+          // On desktop wide layouts, skip the sticky Left Profile Column so it doesn't conflict with card snapping
+          if (isDesktop && el.classList.contains('lg:col-span-5')) {
+            return;
+          }
+
+          const rect = el.getBoundingClientRect();
+          const elementCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(elementCenter - viewportCenter);
+
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestElement = el;
+          }
+        });
+
+        // Snap to center if closest element is not perfectly centered (tolerance of 15px)
+        // and is within 45% of the viewport height from center
+        if (closestElement && minDistance > 15 && minDistance < window.innerHeight * 0.45) {
+          isSnapping = true;
+          
+          closestElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+
+          // Block recursive snapping triggers during the smooth scrolling transition window
+          setTimeout(() => {
+            isSnapping = false;
+            // Align current state post-animation
+            lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+          }, 800);
+        }
+      }
+
+      // Initialize viewport scroll snapping hook
+      window.addEventListener('scroll', handleScrollSnapping, { passive: true });
+    </script>
+  </body>
+</html>
